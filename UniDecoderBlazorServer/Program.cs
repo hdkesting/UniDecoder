@@ -10,6 +10,7 @@ builder.Services.AddRazorComponents()
 builder.Services.AddBlazoredLocalStorage();
 
 builder.Services.AddSingleton<UniDecoderBlazorServer.Services.UnidecoderService>();
+builder.Services.AddHostedService<UniDecoderBlazorServer.Services.UnidecoderWarmupService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

@@ -11,7 +11,14 @@ public class UnidecoderService
     private const int LowestPossibleCodepoint = 0x0000;
     private const int HighestPossibleCodepoint = 0x10FFFF;
 
-    private int? totalCharacterCount;
+    // the count does not change, so calculate it only once (thread-safe)
+    private readonly Lazy<int> totalCharacterCount;
+
+    public UnidecoderService()
+    {
+        this.totalCharacterCount = new Lazy<int>(() => Enumerable.Range(LowestPossibleCodepoint, HighestPossibleCodepoint - LowestPossibleCodepoint)
+            .Count(this.CodepointExists));
+    }
 
     public int MaxResults => MaxResultCount;
 
@@ -73,12 +80,16 @@ public class UnidecoderService
     /// Gets the count of all known characters.
     /// </summary>
     /// <returns>The count.</returns>
-    public int GetTotalCharacterCount()
-    {
-        // the count does not change, so cache it
-        return totalCharacterCount ??= Enumerable.Range(LowestPossibleCodepoint, HighestPossibleCodepoint - LowestPossibleCodepoint)
-            .Count(this.CodepointExists);
-    }
+    public int GetTotalCharacterCount() => this.totalCharacterCount.Value;
+
+    /// <summary>
+    /// Gets the count of all known characters, without blocking the caller while it is calculated.
+    /// </summary>
+    /// <returns>The count.</returns>
+    public Task<int> GetTotalCharacterCountAsync() =>
+        this.totalCharacterCount.IsValueCreated
+            ? Task.FromResult(this.totalCharacterCount.Value)
+            : Task.Run(() => this.totalCharacterCount.Value);
 
     /// <summary>
     /// Gets the supported unicode version.

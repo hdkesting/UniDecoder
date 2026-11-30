@@ -115,6 +115,18 @@ a[href^="http"]::after, a[target="_blank"]::after {
     /* ⮹ ↗ */
 }
 
+#app-loading {
+    position: absolute;
+    top: 30vh;
+    width: 100%;
+    text-align: center;
+}
+
+/* hide the static loading message once the Blazor layout is rendered */
+body:has(.page) #app-loading {
+    display: none;
+}
+
 .spin {
     animation-name: spin;
     animation-duration: 3s;

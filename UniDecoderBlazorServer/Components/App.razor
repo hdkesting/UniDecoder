@@ -5,11 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
     <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" />
-    <link href="css/site.css" rel="stylesheet" />
+    <link href="css/site.css?cb=20261130" rel="stylesheet" />
     <link href="UniDecoderBlazorServer.styles.css" rel="stylesheet" />
     <HeadOutlet @rendermode="@(new InteractiveServerRenderMode(prerender: false))" />
 </head>
 <body>
+    @* Plain HTML, shown immediately; hidden by CSS (site.css) as soon as the interactive layout (.page) has rendered *@
+    <div id="app-loading">
+        <h1>Uni Decoder</h1>
+        <p><i class="oi oi-reload spin" aria-hidden="true"></i> The application is loading...</p>
+    </div>
+
     @* It seems "Routes" is not found in the root so it has to be in Components (or such) *@
     <Routes @rendermode="@(new InteractiveServerRenderMode(prerender: false))" />
 
