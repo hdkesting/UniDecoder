@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 
 using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 
 namespace UniDecoderBlazorServer.Components.Shared;
 
@@ -20,7 +21,7 @@ public partial class CascadingAppState
         set
         {
             _nameSearchText = value;
-            Task.Run(async () => await Update(value));
+            _ = InvokeAsync(() => Update(value));
         }
     }
 
@@ -30,7 +31,7 @@ public partial class CascadingAppState
         set
         {
             _textSplitText = value;
-            Task.Run(async () => await Update(value));
+            _ = InvokeAsync(() => Update(value));
         }
     }
 
@@ -40,7 +41,7 @@ public partial class CascadingAppState
         set
         {
             _blockName = value;
-            Task.Run(async () => await Update(value));
+            _ = InvokeAsync(() => Update(value));
         }
     }
 
@@ -50,13 +51,18 @@ public partial class CascadingAppState
         set
         {
             _categoryName = value;
-            Task.Run(async () => await Update(value));
+            _ = InvokeAsync(() => Update(value));
         }
     }
 
     ///* this works locally, but not when deployed to Azure ??
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (!firstRender)
+        {
+            return;
+        }
+
         // NB localStorage persists across browser restarts and tabs
         // sessionStorage is local to tab
         // use AfterRender lifecycle event, to have the SignalR link up-and-running
@@ -69,13 +75,24 @@ public partial class CascadingAppState
 
     private async Task Update(string? value, [CallerMemberName] string member = "")
     {
-        if (value is not null)
+        try
         {
-            await localStorage.SetItemAsync(member, value);
+            if (value is not null)
+            {
+                await localStorage.SetItemAsync(member, value);
+            }
+            else
+            {
+                await localStorage.RemoveItemAsync(member);
+            }
         }
-        else
+        catch (JSDisconnectedException)
         {
-            await localStorage.RemoveItemAsync(member);
+            // the circuit is gone (tab closed or connection lost): nothing left to store into
+        }
+        catch (TaskCanceledException)
+        {
+            // idem
         }
     }
 }

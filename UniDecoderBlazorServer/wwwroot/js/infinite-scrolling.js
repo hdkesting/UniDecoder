@@ -21,8 +21,8 @@ export function initialize(lastItemIndicator, componentInstance) {
     return {
         dispose: () => dispose(observer),
         onNewItems: () => {
-            observer.unobserve(lastIndicator);
-            observer.observe(lastIndicator);
+            observer.unobserve(lastItemIndicator);
+            observer.observe(lastItemIndicator);
         },
     };
 }
