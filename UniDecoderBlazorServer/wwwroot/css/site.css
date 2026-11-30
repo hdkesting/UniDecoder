@@ -150,4 +150,5 @@ body:has(.page) #app-loading {
     top: 80%;
     left: 50vw;
     transform: translate(-50%, -50%);
+    pointer-events: none; /* the (invisible) toast must not block clicks on the page below it */
 }

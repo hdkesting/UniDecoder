@@ -1,4 +1,4 @@
-// Global helper functions for UniDecoder (loaded as a classic script from App.razor; needs jQuery + Bootstrap)
+// Global helper functions for UniDecoder (loaded as a classic script from App.razor; uses Bootstrap 5 toast CSS, no JS libraries)
 
 function cp(cp, name) {
     let ch = String.fromCodePoint(cp);
@@ -9,8 +9,14 @@ function cp(cp, name) {
             );
 }
 
+let toastTimer;
+
 function showToast(message) {
-    $('#toastMessage').text(message);
-    $('.toast').toast({autohide: true, delay:1000});
-    $('.toast').toast('show'); // auto hide
+    document.getElementById('toastMessage').textContent = message;
+    const toast = document.querySelector('.toast');
+    toast.classList.add('show'); // Bootstrap CSS: .fade animates the opacity
+
+    // auto hide after 1 second; restart the timer when a new toast is shown before that
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1000);
 }
