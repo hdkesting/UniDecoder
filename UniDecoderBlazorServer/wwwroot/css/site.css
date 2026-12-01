@@ -152,3 +152,11 @@ body:has(.page) #app-loading {
     transform: translate(-50%, -50%);
     pointer-events: none; /* the (invisible) toast must not block clicks on the page below it */
 }
+
+footer {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    padding: 10px;
+    font-size:12px;
+}
