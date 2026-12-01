@@ -11,6 +11,7 @@ public partial class CascadingAppState
     private string? _textSplitText;
     private string? _blockName;
     private string? _categoryName;
+    private string? _scriptName;
 
     [Parameter]
     public RenderFragment ChildContent { get; set; } = null!;
@@ -55,6 +56,16 @@ public partial class CascadingAppState
         }
     }
 
+    public string? ScriptName
+    {
+        get => _scriptName;
+        set
+        {
+            _scriptName = value;
+            _ = InvokeAsync(() => Update(value));
+        }
+    }
+
     ///* this works locally, but not when deployed to Azure ??
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -71,6 +82,7 @@ public partial class CascadingAppState
         _textSplitText = await localStorage.GetItemAsync<string>(nameof(TextSplitText));
         _blockName = await localStorage.GetItemAsync<string>(nameof(BlockName));
         _categoryName = await localStorage.GetItemAsync<string>(nameof(CategoryName));
+        _scriptName = await localStorage.GetItemAsync<string>(nameof(ScriptName));
     }
 
     private async Task Update(string? value, [CallerMemberName] string member = "")

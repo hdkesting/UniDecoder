@@ -6,7 +6,8 @@
 
 <PageTitle>Characters by name</PageTitle>
 
-  <h2>Find by character's name</h2>
+<h2 class="page-title">Find by character's name</h2>
+  <section>
   <p>
     Type in a partial name of a character or type in its code to find out about it.
     When you type in a numerical code (decimal or hexadecimal), some characters around it will also be shown.
@@ -31,16 +32,19 @@
   </p>
   <p>
     The name or code to search for:
-  </p>
-<form autocomplete="off" onsubmit="return false">
-    <input type="text" placeholder="The name to find" @ref="textInput"
-           class="form-control" @bind:get=@SearchText @bind:set="@OnValueChange" @bind:event="oninput" />
-</form>
+    </p>
+</section>
+<div class="page-input">
+    <form autocomplete="off" onsubmit="return false">
+        <input type="text" placeholder="The name to find" @ref="textInput"
+               class="form-control" @bind:get=@SearchText @bind:set="@OnValueChange" @bind:event="oninput" />
+    </form>
 
-@if (!string.IsNullOrEmpty(SearchText))
-{
-    <div>Shareable link for <a class="sample" href="name/@Uri.EscapeDataString(SearchText)">@SearchText</a></div>
-}
+    @if (!string.IsNullOrEmpty(SearchText))
+    {
+        <div>Shareable link for <a class="sample" href="name/@Uri.EscapeDataString(SearchText)">@SearchText</a></div>
+    }
+</div>
 
 <CharListInfinite Characters=Characters EmptyListMessage="Please enter a text to search for." />
 

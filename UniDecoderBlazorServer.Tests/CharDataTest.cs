@@ -31,4 +31,16 @@ public class CharDataTest : BunitTestContext
         // TODO get actually the value of 2nd parameter in a less brittle way
         Assert.AreEqual(testchar.Name, element.GetAttribute("onclick")?.Split('(')[1].Split(',')[1].Trim('\'', ' ', ')'));
     }
+
+    [TestMethod]
+    public void CharData_ShowsScriptWithLink()
+    {
+        var testchar = new UnidecoderService().ListCharacters("Α")[0];
+
+        var cut = Render<CharData>(parameters => parameters.Add(p => p.Character, testchar));
+
+        var link = cut.Find("a[href^='script/']");
+        Assert.AreEqual("Greek", link.TextContent);
+        Assert.AreEqual("script/Greek", link.GetAttribute("href"));
+    }
 }

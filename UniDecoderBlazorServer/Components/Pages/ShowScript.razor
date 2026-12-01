@@ -1,0 +1,39 @@
+@page "/script"
+@page "/script/{ScriptName}"
+@inject UnidecoderService myservice
+
+<PageTitle>Characters by script</PageTitle>
+
+<h2 class="page-title">Find characters by script</h2>
+  <section>
+  <p>Characters belong to a script (writing system). Select a script below to see its characters.</p>
+  <p>
+    Characters used in many scripts, like digits and punctuation, belong to the <a class="sample" href="script/Common">Common</a> script.
+    Combining marks that take the script of the character they are combined with belong to the <a class="sample" href="script/Inherited">Inherited</a> script.
+  </p>
+  <p>Some characters may be replaced by an empty rectangle: this means that the current font (as installed at <em>your</em> side) cannot display it.</p>
+  <p>
+    Examples: <a class="sample" href="script/Greek">Greek</a>,
+    <a class="sample" href="script/Cyrillic">Cyrillic</a> or
+    <a class="sample" href="script/Runic">Runic</a>.
+  </p>
+  <p>For more information about some exotic scripts, see this <a href="https://en.m.wikipedia.org/wiki/Help:Multilingual_support#Scripts" target="_blank">Wikipedia page</a>.</p>
+</section>
+<div class="page-input">
+    @if (Scripts is not null)
+    {
+        <select class="form-select" @bind:get=@ScriptName @bind:set=UpdateScript title="Select a script to show" @ref="dropdownElement">
+            @foreach (var script in Scripts)
+            {
+                <option value=@script>@script</option>
+            }
+        </select>
+    }
+    @if (!string.IsNullOrEmpty(ScriptName))
+    {
+        <div>Shareable link for <a class="sample" href="script/@Uri.EscapeDataString(ScriptName)">@ScriptName</a></div>
+    }
+</div>
+
+<CharListInfinite Characters=Characters EmptyListMessage="Please select a script to investigate." CountMessageFormat="This script contains {0} characters." />
+

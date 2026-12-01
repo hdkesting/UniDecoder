@@ -1,5 +1,6 @@
 namespace UniDecoderBlazorServer.Tests;
 
+using System;
 using System.Linq;
 
 using UniDecoderBlazorServer.Services;
@@ -40,6 +41,23 @@ public class UnidecoderServiceTest
         Assert.AreEqual(name, info.Name);
         Assert.AreEqual(block, info.Block);
         Assert.AreEqual(category, info.CategoryName);
+    }
+
+    [TestMethod]
+    [DataRow(0x0061, "Latin")]
+    [DataRow(0x0391, "Greek")]
+    [DataRow(0x0020, "Common")]
+    [DataRow(0x0301, "Inherited")] // combining marks take the script of their base character
+    [DataRow(0xE000, "Unknown")] // private use: not in the data
+    [DataRow(0xD800, "Unknown")] // surrogate: not in the data
+    [DataRow(0x0378, "Unknown")] // unassigned
+    public void ListCharacters_ReturnsScript(int codepoint, string script)
+    {
+        var input = codepoint <= 0xFFFF ? ((char)codepoint).ToString() : char.ConvertFromUtf32(codepoint);
+
+        var info = service.ListCharacters(input).Single();
+
+        Assert.AreEqual(script, info.Script);
     }
 
     [TestMethod]
@@ -93,6 +111,47 @@ public class UnidecoderServiceTest
 
         Assert.IsGreaterThan(1900, chars.Count);
         Assert.IsTrue(chars.All(c => c.CategoryCode == "Mn"));
+    }
+
+    [TestMethod]
+    public void GetAllScripts_LeavesOutScriptsWithoutCharacters()
+    {
+        var names = service.GetAllScripts().Values.ToList();
+
+        CollectionAssert.Contains(names, "Latin");
+        CollectionAssert.Contains(names, "Common");
+        CollectionAssert.Contains(names, "Inherited");
+        CollectionAssert.Contains(names, "Canadian Aboriginal");
+        CollectionAssert.DoesNotContain(names, "Unknown");
+        CollectionAssert.DoesNotContain(names, "Katakana Or Hiragana"); // an alias only: characters are either Katakana or Hiragana
+        CollectionAssert.AreEqual(names.Order(StringComparer.Ordinal).ToList(), names);
+    }
+
+    [TestMethod]
+    [DataRow("Greek", "Greek")]
+    [DataRow("greek", "Greek")]
+    [DataRow("Grek", "Greek")]
+    [DataRow("canadianaboriginal", "Canadian Aboriginal")]
+    [DataRow("Canadian_Aboriginal", "Canadian Aboriginal")] // the name as it appears in the UCD files
+    public void GetScriptName_AcceptsNamesAndCodes(string input, string expected)
+    {
+        Assert.AreEqual(expected, service.GetScriptName(input));
+    }
+
+    [TestMethod]
+    public void GetScriptName_UnknownScript_ReturnsNull()
+    {
+        Assert.IsNull(service.GetScriptName("No Such Script"));
+    }
+
+    [TestMethod]
+    public void GetCharactersOfScript_ReturnsNamedCharactersOfScript()
+    {
+        var chars = service.GetCharactersOfScript("greek");
+
+        Assert.HasCount(520, chars);
+        Assert.IsTrue(chars.All(c => c.Script == "Greek"));
+        Assert.IsEmpty(service.GetCharactersOfScript("No Such Script"));
     }
 
     [TestMethod]

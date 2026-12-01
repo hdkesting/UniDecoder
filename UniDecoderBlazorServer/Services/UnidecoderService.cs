@@ -20,6 +20,7 @@ public class UnidecoderService
     private const string SurrogateCategory = "Cs";
     private const string PrivateUseCategory = "Co";
     private const string UnassignedCategory = "Cn";
+    private const string UnknownScript = "Zzzz";
 
     // block name for code points outside any block
     private const string NoBlock = "No_Block";
@@ -92,6 +93,29 @@ public class UnidecoderService
     /// <param name="categoryName">The name (or code) of the category.</param>
     /// <returns>The category name, or <see langword="null"/> when the category is unknown.</returns>
     public string? GetCategoryName(string categoryName) => FindCategory(categoryName)?.Name;
+
+    /// <summary>
+    /// Gets all scripts that contain characters (so not "Unknown"), ordered by name.
+    /// </summary>
+    /// <returns>A dictionary combining an index and the name.</returns>
+    public Dictionary<int, string> GetAllScripts()
+    {
+        var usedCodes = UnicodeDataCache.CharacterList.Select(c => c.ScriptCode).ToHashSet();
+
+        return UnicodeDataCache.Scripts.Values
+            .Where(s => usedCodes.Contains(s.Code))
+            .Select(s => s.Name)
+            .Order(StringComparer.Ordinal)
+            .Select((name, i) => (name, i))
+            .ToDictionary(s => s.i, s => s.name);
+    }
+
+    /// <summary>
+    /// Gets the name of a script, also accepting the script code. Case, spaces and underscores are ignored.
+    /// </summary>
+    /// <param name="scriptName">The name (or code) of the script.</param>
+    /// <returns>The script name, or <see langword="null"/> when the script is unknown.</returns>
+    public string? GetScriptName(string scriptName) => FindScript(scriptName)?.Name;
 
     /// <summary>
     /// Gets all blocks.
@@ -213,6 +237,36 @@ public class UnidecoderService
         return list;
     }
 
+    /// <summary>
+    /// Gets all the characters in the specified script.
+    /// </summary>
+    /// <param name="scriptName">Name (or code) of the script.</param>
+    /// <returns>A list of <see cref="CodepointInfo"/>.</returns>
+    public List<CodepointInfo> GetCharactersOfScript(string scriptName)
+    {
+        var script = FindScript(scriptName);
+        if (script is null)
+        {
+            return [];
+        }
+
+        var list = UnicodeDataCache.CharacterList
+            .Where(c => c.ScriptCode == script.Code && !string.IsNullOrEmpty(c.Name))
+            .Select(GetInfo)
+            .ToList();
+
+        return list;
+    }
+
+    private static UnicodeScript? FindScript(string scriptName)
+    {
+        var key = scriptName.Replace(" ", string.Empty).Replace("_", string.Empty);
+
+        return UnicodeDataCache.Scripts.Values.FirstOrDefault(s =>
+            s.Code.Equals(key, StringComparison.OrdinalIgnoreCase)
+            || s.Name.Replace(" ", string.Empty).Equals(key, StringComparison.OrdinalIgnoreCase));
+    }
+
     private static UnicodeCategory? FindCategory(string categoryName)
     {
         var key = categoryName.Replace(" ", string.Empty); // remove all spaces
@@ -233,7 +287,8 @@ public class UnidecoderService
             character.Name,
             UnicodeDataCache.GetBlock(character)?.Name ?? NoBlock,
             character.CategoryCode,
-            UnicodeDataCache.Categories[character.CategoryCode].Name);
+            UnicodeDataCache.Categories[character.CategoryCode].Name,
+            UnicodeDataCache.Scripts[character.ScriptCode].Name);
     }
 
     private static CodepointInfo GetInfo(int codepoint)
@@ -260,7 +315,8 @@ public class UnidecoderService
             label is null ? string.Empty : $"{label}-{codepoint:X4}",
             UnicodeDataCache.FindBlock(codepoint)?.Name ?? NoBlock,
             categoryCode,
-            UnicodeDataCache.Categories[categoryCode].Name);
+            UnicodeDataCache.Categories[categoryCode].Name,
+            UnicodeDataCache.Scripts[UnknownScript].Name);
     }
 
     private static bool NameMatches(string match, string source)

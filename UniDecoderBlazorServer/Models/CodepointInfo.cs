@@ -17,7 +17,8 @@ using UniDecoderBlazorServer.Support;
 /// <param name="block">The name of the block.</param>
 /// <param name="categoryCode">The general category code, e.g. "Lu".</param>
 /// <param name="categoryName">The general category name, e.g. "Uppercase Letter".</param>
-public class CodepointInfo(int codepoint, string name, string block, string categoryCode, string categoryName)
+/// <param name="script">The name of the script, e.g. "Latin".</param>
+public class CodepointInfo(int codepoint, string name, string block, string categoryCode, string categoryName, string script)
 {
     /// <summary>
     /// Gets the character itself.
@@ -71,6 +72,11 @@ public class CodepointInfo(int codepoint, string name, string block, string cate
     /// Gets the name of the Unicode category.
     /// </summary>
     public string CategoryName { get; } = categoryName;
+
+    /// <summary>
+    /// Gets the name of the Unicode script, e.g. "Latin", "Common" or "Inherited".
+    /// </summary>
+    public string Script { get; } = script;
 
     public override string ToString() => $"{Character} - '{Name}'";
 

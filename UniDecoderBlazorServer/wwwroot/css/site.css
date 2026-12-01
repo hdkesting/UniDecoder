@@ -12,6 +12,35 @@ h1:focus {
     outline: none;
 }
 
+/* Search pages: the title and the input stay visible while the explanation and the results scroll away.
+   The title has a fixed height, so the input knows where to stick below it. */
+:root {
+    --page-title-height: 3rem;
+}
+
+.page-title, .page-input {
+    position: sticky;
+    z-index: 2;
+    background-color: var(--bs-body-bg, white);
+}
+
+.page-title {
+    top: 0;
+    height: var(--page-title-height);
+    line-height: var(--page-title-height);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.page-input {
+    top: var(--page-title-height);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #d6d5d5;
+    margin-bottom: 0.5rem;
+}
+
 a, .btn-link {
     color: #0077cc;
 }
