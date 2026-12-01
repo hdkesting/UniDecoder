@@ -27,7 +27,7 @@
     <File Path="LICENSE" />
     <File Path="Readme.md" />
   </Folder>
-  <Properties Name="ExtensibilityGlobals" Scope="PostLoad">
-    <Property Name="LessCompiler" Value="4c6ffcde-8926-4609-b7ed-fb904398b698,0cdc1f4c-2303-46e4-ad98-97c5a5f365f8" />
-  </Properties>
+  <Folder Name="/Support/">
+    <Project Path="Support/UnicodeDownloader/UnicodeDownloader.csproj" Id="fa4379e7-dd2b-4e24-83c8-e897c2dd6663" />
+  </Folder>
 </Solution>
