@@ -218,3 +218,6 @@ UnidecoderWeb/wwwroot/characters.json
 UnidecoderWeb/wwwroot/characters.json.gz
 UnidecoderWeb/Properties/PublishProfiles/
 **/Properties/ServiceDependencies/
+
+# UnicodeDownloader output (downloaded UCD and generated files)
+Support/UnicodeDownloader/output/
