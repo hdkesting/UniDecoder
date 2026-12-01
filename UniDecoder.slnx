@@ -1,0 +1,33 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="ARM" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Blazor/">
+    <Project Path="UniDecoderBlazorServer.Tests/UniDecoderBlazorServer.Tests.csproj" />
+    <Project Path="UniDecoderBlazorServer/UniDecoderBlazorServer.csproj" />
+  </Folder>
+  <Folder Name="/Desktop/">
+    <Project Path="UniDecoder/UniDecoder.csproj">
+      <Build Solution="Debug|Any CPU" Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/MAUI/">
+    <Project Path="MAUI/Unidecoder.Maui/Unidecoder.Maui.csproj">
+      <Deploy />
+    </Project>
+    <Project Path="MAUI/Unidecoder.MauiHybrid/Unidecoder.MauiHybrid.csproj">
+      <Deploy />
+    </Project>
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="LICENSE" />
+    <File Path="Readme.md" />
+  </Folder>
+  <Properties Name="ExtensibilityGlobals" Scope="PostLoad">
+    <Property Name="LessCompiler" Value="4c6ffcde-8926-4609-b7ed-fb904398b698,0cdc1f4c-2303-46e4-ad98-97c5a5f365f8" />
+  </Properties>
+</Solution>
