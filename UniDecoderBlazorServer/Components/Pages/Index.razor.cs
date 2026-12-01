@@ -15,7 +15,6 @@ namespace UniDecoderBlazorServer.Components.Pages
             unicodeVersion = myservice.GetUnicodeVersion().ToString();
             sample = myservice.ListCharacters("a").Single();
 
-            // the page renders (showing "…") while the count is being calculated
             var count = await myservice.GetTotalCharacterCountAsync();
             var ci = (CultureInfo)CultureInfo.InvariantCulture.Clone();
             ci.NumberFormat.NumberGroupSeparator = " "; // "thin space"

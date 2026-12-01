@@ -25,7 +25,6 @@ namespace UniDecoderBlazorServer.Components.Pages
             [
                 .. myservice.GetAllCategories()
                                 .Select(di => di.Value)
-                                .Where(n => n != "Other Not Assigned")
                                 .OrderBy(n => n),
             ];
         }
@@ -56,6 +55,8 @@ namespace UniDecoderBlazorServer.Components.Pages
         {
             if (!string.IsNullOrEmpty(CategoryName))
             {
+                // links and stored preferences may use names from an earlier version, e.g. "Non Spacing Mark"
+                CategoryName = myservice.GetCategoryName(CategoryName) ?? CategoryName;
                 Characters = myservice.GetCharactersOfCategory(CategoryName);
                 if (AppState is not null)
                 {

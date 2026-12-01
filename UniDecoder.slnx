@@ -28,6 +28,7 @@
     <File Path="Readme.md" />
   </Folder>
   <Folder Name="/Support/">
+    <Project Path="Support/UnicodeData/UnicodeData.csproj" />
     <Project Path="Support/UnicodeDownloader/UnicodeDownloader.csproj" Id="fa4379e7-dd2b-4e24-83c8-e897c2dd6663" />
   </Folder>
 </Solution>

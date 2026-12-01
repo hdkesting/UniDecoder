@@ -52,6 +52,28 @@ public static partial class Extensions
     }
 
     /// <summary>
+    /// Enumerates the code points in the string. Surrogate pairs are combined; a lone surrogate is returned as is
+    /// (unlike <see cref="string.EnumerateRunes"/>, which replaces it with U+FFFD).
+    /// </summary>
+    /// <param name="input">The input.</param>
+    /// <returns>The code points.</returns>
+    public static IEnumerable<int> EnumerateCodePoints(this string input)
+    {
+        for (var i = 0; i < input.Length; i++)
+        {
+            if (char.IsHighSurrogate(input[i]) && i + 1 < input.Length && char.IsLowSurrogate(input[i + 1]))
+            {
+                yield return char.ConvertToUtf32(input[i], input[i + 1]);
+                i++;
+            }
+            else
+            {
+                yield return input[i];
+            }
+        }
+    }
+
+    /// <summary>
     /// Match either a capital after a lowercase or digit (Pascal[C]ase),
     /// or a capital, after a capital and before a lowercase (UI[F]unction)
     /// </summary>

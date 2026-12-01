@@ -6,6 +6,9 @@ using UniDecoderBlazorServer.Services;
 [TestClass]
 public class CharDataTest : BunitTestContext
 {
+    [TestInitialize]
+    public void LoadData() => TestData.LoadAppData();
+
     [TestMethod]
     public void CharData_ShowsCorrectDetails()
     {

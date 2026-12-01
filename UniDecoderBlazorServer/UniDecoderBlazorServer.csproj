@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <None Include="wwwroot\js\inactivityTimer.js" />
+	<None Include="Data\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
@@ -19,7 +20,6 @@
     <PackageReference Include="Microsoft.Azure.SignalR" Version="1.34.0">
       <TreatAsUsed>true</TreatAsUsed>
     </PackageReference>
-    <PackageReference Include="UnicodeInformation" Version="2.7.1" />
   </ItemGroup>
 
   <ItemGroup>
@@ -27,6 +27,14 @@
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Data\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Support\UnicodeData\UnicodeData.csproj" />
   </ItemGroup>
 
 </Project>

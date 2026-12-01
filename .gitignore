@@ -221,3 +221,7 @@ UnidecoderWeb/Properties/PublishProfiles/
 
 # UnicodeDownloader output (downloaded UCD and generated files)
 Support/UnicodeDownloader/output/
+/UniDecoderBlazorServer/Data/blocks.json
+/UniDecoderBlazorServer/Data/categories.json
+/UniDecoderBlazorServer/Data/characters.json
+/UniDecoderBlazorServer/Data/scripts.json

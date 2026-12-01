@@ -8,6 +8,8 @@ using System.Globalization;
 using System.IO.Compression;
 using System.Xml;
 
+using UnicodeData;
+
 /// <summary>
 /// Reads the relevant parts of the flat UCD XML file (ucd.all.flat.xml).
 /// </summary>
@@ -70,6 +72,7 @@ public static class UcdReader
 
                 case "block":
                     blocks.Add(new UnicodeBlock(
+                        blocks.Count,
                         ParseCodePoint(reader.GetAttribute("first-cp")),
                         ParseCodePoint(reader.GetAttribute("last-cp")),
                         reader.GetAttribute("name") ?? string.Empty));
@@ -77,7 +80,35 @@ public static class UcdReader
             }
         }
 
-        return new UcdData(version, blocks, characters);
+        // The blocks follow the characters in the file, so the block references are filled in afterwards.
+        var withBlocks = characters.Select(c => c with { BlockId = FindBlockId(blocks, c.CodePoint) }).ToList();
+        return new UcdData(version, blocks, withBlocks);
+    }
+
+    /// <summary>
+    /// Finds the id of the block containing <paramref name="codePoint"/>; blocks are sorted and do not overlap.
+    /// </summary>
+    private static int? FindBlockId(List<UnicodeBlock> blocks, int codePoint)
+    {
+        int low = 0, high = blocks.Count - 1;
+        while (low <= high)
+        {
+            var mid = (low + high) / 2;
+            if (codePoint < blocks[mid].FirstCodePoint)
+            {
+                high = mid - 1;
+            }
+            else if (codePoint > blocks[mid].LastCodePoint)
+            {
+                low = mid + 1;
+            }
+            else
+            {
+                return blocks[mid].Id;
+            }
+        }
+
+        return null;
     }
 
     private static UnicodeCharacter ReadCharacter(XmlReader reader)
@@ -107,7 +138,10 @@ public static class UcdReader
             }
         }
 
-        return new UnicodeCharacter(codePoint, name, alternateNames, category, script, scriptExtensions);
+        // Script extensions are only kept when they say more than the script itself.
+        var extensions = scriptExtensions.Length == 1 && scriptExtensions[0] == script ? null : scriptExtensions;
+
+        return new UnicodeCharacter(codePoint, name, alternateNames, BlockId: null, category, script, extensions);
     }
 
     private static void AddAlternateName(List<string> alternateNames, string name, string? alternate)

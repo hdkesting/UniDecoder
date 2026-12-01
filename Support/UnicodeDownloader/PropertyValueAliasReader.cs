@@ -4,6 +4,8 @@
 
 namespace UnicodeDownloader;
 
+using UnicodeData;
+
 /// <summary>
 /// Reads the general category and script names from PropertyValueAliases.txt,
 /// as the UCD XML only contains their codes.
