@@ -9,7 +9,12 @@ internal class DebouncedCommand(TimeSpan delay, Func<Task> action) : ICommand
 
     private CancellationTokenSource _throttleCts = new ();
 
-    public event EventHandler? CanExecuteChanged;
+    // CanExecute never changes, so there is nothing to raise; subscriptions are ignored.
+    public event EventHandler? CanExecuteChanged
+    {
+        add { }
+        remove { }
+    }
 
     public bool CanExecute(object? parameter) => action is not null;
 
