@@ -23,8 +23,15 @@
     {
         if (firstRender)
         {
-            _module = await js.InvokeAsync<IJSObjectReference>("import", "./js/inactivityTimer.js");
-            await _module.InvokeVoidAsync("initializeInactivityTimer");
+            try
+            {
+                _module = await js.InvokeAsync<IJSObjectReference>("import", "./js/inactivityTimer.js");
+                await _module.InvokeVoidAsync("initializeInactivityTimer");
+            }
+            catch (JSDisconnectedException)
+            {
+                // The circuit is gone; no timer needed.
+            }
         }
     }
 

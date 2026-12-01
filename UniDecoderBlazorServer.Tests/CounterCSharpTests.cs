@@ -11,7 +11,7 @@ public class CounterCSharpTests : BunitTestContext
     public void CounterStartsAtZero()
     {
         // Arrange
-        var cut = RenderComponent<Counter>();
+        var cut = Render<Counter>();
 
         // Assert that content of the paragraph shows counter at zero
         cut.Find("p").MarkupMatches("<p>Current count: 0</p>");
@@ -21,7 +21,7 @@ public class CounterCSharpTests : BunitTestContext
     public void ClickingButtonIncrementsCounter()
     {
         // Arrange
-        var cut = RenderComponent<Counter>();
+        var cut = Render<Counter>();
 
         // Act - click button to increment counter
         cut.Find("button").Click();

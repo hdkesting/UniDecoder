@@ -14,23 +14,23 @@
             </Border>
             
             <!-- Name of the codepoint -->
-            <!-- NB Label inside Frame to attempt to enable wordwrap -->
-            <Frame Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" BorderColor="Transparent" Margin="0" Padding="0">
+            <!-- NB Label inside Border to attempt to enable wordwrap -->
+            <Border Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" StrokeThickness="0" Margin="0" Padding="0">
                 <Label  Text="{Binding Element.Name, Source={x:Reference elt}}" MaxLines="3"
                         LineBreakMode="WordWrap" HorizontalOptions="Fill" VerticalOptions="Fill" />
-            </Frame>
+            </Border>
             
             <!-- Category name -->
-            <Frame Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" BorderColor="Transparent" Margin="0" Padding="0">
+            <Border Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" StrokeThickness="0" Margin="0" Padding="0">
                 <Label Text="{Binding Element.CategoryName, Source={x:Reference elt}}" MaxLines="2"
                        LineBreakMode="WordWrap" HorizontalOptions="Fill" VerticalOptions="Fill" />
-            </Frame>
+            </Border>
             
             <!-- Block name -->
-            <Frame Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" BorderColor="Transparent" Margin="0" Padding="0">
+            <Border Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" StrokeThickness="0" Margin="0" Padding="0">
                 <Label Text="{Binding Element.Block, Source={x:Reference elt}}" MaxLines="3"
                        LineBreakMode="WordWrap" HorizontalOptions="Fill" VerticalOptions="Fill" />
-            </Frame>
+            </Border>
             
             <!-- CP values, dec and hex -->
             <HorizontalStackLayout Grid.Row="3" Grid.Column="1">

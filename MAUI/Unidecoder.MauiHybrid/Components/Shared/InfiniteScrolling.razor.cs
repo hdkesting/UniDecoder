@@ -80,9 +80,16 @@ public partial class InfiniteScrolling<T>
         // Initialize the IntersectionObserver
         if (firstRender)
         {
-            _module = await JSRuntime.InvokeAsync<IJSObjectReference>("import", "./js/infinite-scrolling.js");
-            _currentComponentReference = DotNetObjectReference.Create(this);
-            _instance = await _module.InvokeAsync<IJSObjectReference>("initialize", _lastItemIndicator, _currentComponentReference);
+            try
+            {
+                _module = await JSRuntime.InvokeAsync<IJSObjectReference>("import", "./js/infinite-scrolling.js");
+                _currentComponentReference = DotNetObjectReference.Create(this);
+                _instance = await _module.InvokeAsync<IJSObjectReference>("initialize", _lastItemIndicator, _currentComponentReference);
+            }
+            catch (JSDisconnectedException)
+            {
+                // The WebView is gone (e.g. while closing); nothing to initialize.
+            }
         }
     }
 
@@ -99,8 +106,16 @@ public partial class InfiniteScrolling<T>
         // Stop the IntersectionObserver
         if (_instance != null)
         {
-            await _instance.InvokeVoidAsync("dispose");
-            await _instance.DisposeAsync();
+            try
+            {
+                await _instance.InvokeVoidAsync("dispose");
+                await _instance.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+                // The WebView is already gone, so the JS side no longer needs disposing.
+            }
+
             _instance = null;
         }
 

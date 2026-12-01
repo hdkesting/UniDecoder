@@ -4,13 +4,13 @@ using Unidecoder.Maui.Models;
 
 public class ElementTemplateSelector : DataTemplateSelector
 {
-    required public DataTemplate SingleTemplate { get; set; }
+    public DataTemplate SingleTemplate { get; set; } = null!;
 
-    required public DataTemplate FirstTemplate { get; set; }
+    public DataTemplate FirstTemplate { get; set; } = null!;
 
-    required public DataTemplate MiddleTemplate { get; set; }
+    public DataTemplate MiddleTemplate { get; set; } = null!;
 
-    required public DataTemplate LastTemplate { get; set; }
+    public DataTemplate LastTemplate { get; set; } = null!;
 
     protected override DataTemplate OnSelectTemplate(object item, BindableObject container)
     {

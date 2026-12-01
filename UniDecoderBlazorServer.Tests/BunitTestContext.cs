@@ -2,17 +2,11 @@
 
 using Bunit;
 
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-
 /// <summary>
 /// Test context wrapper for bUnit.
 /// Read more about using <see cref="BunitTestContext"/> <seealso href="https://bunit.dev/docs/getting-started/writing-tests.html#remove-boilerplate-code-from-tests">here</seealso>.
 /// </summary>
-public abstract class BunitTestContext : TestContextWrapper
+/// <remarks>MSTest creates a new instance per test and disposes it afterwards, which disposes the bUnit context.</remarks>
+public abstract class BunitTestContext : BunitContext
 {
-    [TestInitialize]
-    public void Setup() => TestContext = new Bunit.TestContext();
-
-    [TestCleanup]
-    public void TearDown() => TestContext?.Dispose();
 }

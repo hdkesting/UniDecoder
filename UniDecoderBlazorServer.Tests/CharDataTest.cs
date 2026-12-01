@@ -13,7 +13,7 @@ public class CharDataTest : BunitTestContext
         var svc = new UnidecoderService();
         var testchar = svc.ListCharacters(testValue)[0];
 
-        var cut = RenderComponent<CharData>(parameters => parameters
+        var cut = Render<CharData>(parameters => parameters
                     .Add(p => p.Character, testchar)
                     .Add(p => p.Position, CharData.ElementPosition.Single)
                     .Add(p => p.Element, testValue));

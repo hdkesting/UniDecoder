@@ -5,8 +5,6 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
-
-       // MainPage = new AppShell();
     }
 
     /// <summary>
@@ -16,7 +14,7 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        Windows[0].Page = new MainPage();
-        return Windows[0];
+        // Called to create each window, so Windows is still empty for the first one.
+        return new Window(new AppShell());
     }
 }
